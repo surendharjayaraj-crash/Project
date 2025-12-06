@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        
+
+        h1{
+            font-size: 28px;
+        }
+
+
+        #city{
+            width: 100px;
+            height: 20px;
+    
+        }
+
+        #res6{
+
+            font-size: 100px;
+            color: white;
+
+        }
+
+        #sid{
+            color:rgb(255, 255, 255);
+            border: 3px solid white;
+            background-blend-mode:color-burn;
+        }
+
+        body{
+            background-image: url(./leaves-wallpaper-3840x2160-4k-nature-5692.jpg);
+            background-size: cover;
+            
+        }
+        #r{
+            color: white;
+            font-size: 20px;
+        }
+    </style>
+
+
+    <script>
+        find=()=>{
+
+            var cname=document.getElementById("city").value;
+
+            var api= `https://api.openweathermap.org/data/2.5/weather?q=${cname}&appid=d9e8ef02e7ec6a12001e86480a3c58bd`;
+
+            // document.getElementById("res").innerHTML=api;
+            
+        fetch(api)
+        .then((response)=>response.json())
+        // .then((res)=>{console.log(res)})
+        .then((data)=>{
+            console.log(data);
+            document.getElementById("res1").innerHTML=data.weather[0].main;
+            document.getElementById("res2").innerHTML=data.weather[0].description;
+            document.getElementById("res3").innerHTML=data.wind.speed;
+            document.getElementById("res4").innerHTML=data.main.temp;
+            document.getElementById("res5").innerHTML=data.main.humidity;
+
+        })
+
+
+        .catch((err)=>{
+
+            console.log(err.toString())
+            document.getElementById("sid").style.display="none"
+            document.getElementById("res6").innerHTML="City Not Found <br>😢 <br> <h1> please Refresh The Page </h1> <h1> தயவு செய்து பக்கத்தை புத்தூபிக்கவும் </h1>";
+            
+            
+        })
+
+    }
+    </script>
+</head>
+<body>
+
+<center>
+    <h1 style="color: white;"> Live Weather Report By City Name</h1>
+    <h1 style="color: white;"> நகர பெயரின் அடிப்படையில் நேரலை வானிலை அறிக்கை </h1>
+
+    <input type="text" id="city" placeholder="Enter City Name/ நகரத்தின் பெயரை ஆங்கிலத்தில்  உள்ளிடுக ">
+    <button onclick="find()"> ☁</button>
+    <br><br>
+
+<div id="sid">
+
+    <div id="res"></div>
+
+    <h1>Weather / வானிலை </h1>
+    <span id=r>
+    <div id="res1"></div>
+    </span>
+
+    <h1>detailed Weather / விரிவான வானிலை விவரம் </h1>
+    <span id=r>
+    <div id="res2"></div>
+    </span>
+
+
+    <h1>Wind speed / காற்றின் வேகம் </h1>
+    <span id=r>
+    <div id="res3"></div>
+    </span>
+
+    <h1> Temprature / வெப்பநிலை  </h1>
+    <span id=r>
+    <div id="res4"></div>
+    </span>
+
+    <h1> Humidity / ஈரப்பதம் </h1>
+    <span id=r>
+    <div id="res5"></div>
+    </span>
+
+</div>
+    <div id="res6"> 
+    </div>
+
+</center>
+
+</body>
+</html>
